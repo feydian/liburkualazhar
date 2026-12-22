@@ -1030,3 +1030,22 @@ html, body {
   margin-top: 3px;
   opacity: 0.9;
 }
+
+/* ===== Print / PDF Export Styles ===== */
+@media print {
+  .topbar,
+  .filter-bar,
+  .head-actions,
+  .mobile-nav {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .card,
+  .kpi-card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+}

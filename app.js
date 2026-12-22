@@ -19,15 +19,15 @@ const ACTIVITIES = [
   { id: 'bantu_ortu', name: 'Membantu Orang Tua', type: 'Positif', icon: '🤝', start: '00:00', end: '23:59', windowText: 'Fleksibel sepanjang hari (00:00 – 23:59 WIB)' },
 ];
 
-// Akun Wali Kelas (username & password dapat disesuaikan dengan nama walas masing-masing)
+// Akun Wali Kelas (sesuai nama walas masing-masing)
 const WALAS_ACCOUNTS = [
-  { username: 'walas7a', password: '123', name: 'Wali Kelas 7-A', kelas: '7-A' },
-  { username: 'walas7b', password: '123', name: 'Wali Kelas 7-B', kelas: '7-B' },
-  { username: 'walas8a', password: '123', name: 'Wali Kelas 8-A', kelas: '8-A' },
-  { username: 'walas8b', password: '123', name: 'Wali Kelas 8-B', kelas: '8-B' },
-  { username: 'walas8c', password: '123', name: 'Wali Kelas 8-C', kelas: '8-C' },
-  { username: 'walas9a', password: '123', name: 'Wali Kelas 9-A', kelas: '9-A' },
-  { username: 'walas9b', password: '123', name: 'Wali Kelas 9-B', kelas: '9-B' },
+  { username: 'Anisa',    password: 'smpia@30', name: 'Wali Kelas 7-A (Anisa)',    kelas: '7-A' },
+  { username: 'Irma',     password: 'smpia@30', name: 'Wali Kelas 7-B (Irma)',     kelas: '7-B' },
+  { username: 'Sylvia',   password: 'smpia@30', name: 'Wali Kelas 8-A (Sylvia)',   kelas: '8-A' },
+  { username: 'Farha',    password: 'smpia@30', name: 'Wali Kelas 8-B (Farha)',    kelas: '8-B' },
+  { username: 'Yeni',     password: 'smpia@30', name: 'Wali Kelas 8-C (Yeni)',     kelas: '8-C' },
+  { username: 'Eka',      password: 'smpia@30', name: 'Wali Kelas 9-A (Eka)',      kelas: '9-A' },
+  { username: 'Berliani', password: 'smpia@30', name: 'Wali Kelas 9-B (Berliani)', kelas: '9-B' },
 ];
 
 // Data 168 siswa SMP Islam Al Azhar 30 Tasikmalaya dimuat dari students.js
@@ -694,7 +694,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     state.role = 'guru';
     state.walas = account;
-    document.getElementById('filterKelas').value = account.kelas;
+    const filterKelasEl = document.getElementById('filterKelas');
+    filterKelasEl.value = account.kelas;
+    filterKelasEl.disabled = true;
     renderTeacherDashboard();
     showView('viewGuru');
     showToast(`Selamat datang, ${account.name}!`);
@@ -784,6 +786,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('filterKelas').addEventListener('change', renderTeacherDashboard);
   document.getElementById('filterSearch').addEventListener('input', renderTeacherDashboard);
   document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+  document.getElementById('btnExportPdf').addEventListener('click', () => {
+    window.print();
+  });
 
   document.querySelectorAll('#mobileNav .nav-item[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => showView(btn.dataset.nav));
