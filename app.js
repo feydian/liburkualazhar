@@ -66,6 +66,50 @@ function saveLogs() {
   }
 }
 
+async function syncLogsFromServer(nis = null) {
+  try {
+    const url = nis ? `/api/logs?nis=${encodeURIComponent(nis)}` : '/api/logs';
+    const res = await fetch(url);
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (!data.ok || !Array.isArray(data.logs)) return false;
+
+    data.logs.forEach((row) => {
+      const key = getStudentLogKey(row.nis, row.day);
+      if (!state.logs[key]) state.logs[key] = {};
+      state.logs[key][row.activity_id] = {
+        note: row.note || '',
+        photo: row.photo_key ? `/api/photo/${encodeURIComponent(row.photo_key)}` : (state.logs[key][row.activity_id]?.photo || null),
+        time: row.updated_at || row.created_at,
+      };
+    });
+    saveLogs();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function syncLogToServer(nis, day, activityId, note, photoData) {
+  try {
+    const res = await fetch('/api/logs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nis,
+        day,
+        activity_id: activityId,
+        note,
+        photoData: photoData && photoData.startsWith('data:image/') ? photoData : null,
+      }),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
 function getWibNow() {
   const str = new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' });
   return new Date(str);
@@ -198,6 +242,13 @@ function loginAsStudent(nis) {
   renderActivities();
   showView('viewSiswa');
   showToast(`Selamat datang, ${found.name}!`);
+  syncLogsFromServer(found.nis).then((synced) => {
+    if (synced) {
+      renderStudentHeader();
+      renderDayStrip();
+      renderActivities();
+    }
+  });
 }
 
 function renderStudentHeader() {
@@ -647,6 +698,9 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTeacherDashboard();
     showView('viewGuru');
     showToast(`Selamat datang, ${account.name}!`);
+    syncLogsFromServer().then((synced) => {
+      if (synced) renderTeacherDashboard();
+    });
   });
 
   document.getElementById('btnOpenScanner').addEventListener('click', openScanner);
@@ -712,6 +766,13 @@ document.addEventListener('DOMContentLoaded', () => {
       catatan: document.getElementById('inputCatatan').value.trim(),
     };
     saveLogs();
+    syncLogToServer(
+      state.student.nis,
+      state.selectedDay,
+      state.activeActivity.id,
+      document.getElementById('inputCatatan').value.trim(),
+      state.compressedPhotoData
+    );
 
     document.getElementById('modalActivity').classList.add('hidden');
     renderStudentHeader();
