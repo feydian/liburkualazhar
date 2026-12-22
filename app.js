@@ -789,6 +789,40 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnExportPdf').addEventListener('click', () => {
     window.print();
   });
+  document.getElementById('btnWaReport').addEventListener('click', () => {
+    const kelas = document.getElementById('filterKelas').value;
+    const list = STUDENTS.filter((s) => kelas === 'ALL' || s.kelas === kelas);
+    const notReported = list.filter((s) => computeStudentProgress(s).todayCount === 0);
+    const todayStr = getWibNow().toLocaleDateString('id-ID', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    });
+    const kelasLabel = kelas === 'ALL' ? 'Semua Kelas' : `Kelas ${kelas}`;
+
+    let msg = `Assalamu'alaikum Wr. Wb.\n*Laporan Harian Liburku Al Azhar — ${kelasLabel}*\nTanggal: ${todayStr}\n\n`;
+    if (notReported.length === 0) {
+      msg += `Alhamdulillah, seluruh ananda (${list.length} siswa) sudah mengisi laporan hari ini. Terima kasih Ayah/Bunda.`;
+    } else {
+      msg += `Berikut daftar ananda yang *belum / tidak ada laporan* hari ini (${notReported.length} siswa):\n`;
+      notReported.forEach((s, i) => {
+        msg += `${i + 1}. ${s.name} (NIS: ${s.nis})\n`;
+      });
+      msg += `\nMohon kesediaan Ayah/Bunda untuk segera mengonfirmasi. Terima kasih.\nWassalamu'alaikum Wr. Wb.`;
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(() => {
+        showToast('Laporan grup WA disalin! Membuka WhatsApp...');
+      }).catch(() => {});
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+
+  // Splash intro: logo di tengah lalu terbang ke pojok kiri atas
+  const splash = document.getElementById('splashOverlay');
+  if (splash) {
+    setTimeout(() => splash.classList.add('is-flying'), 650);
+    setTimeout(() => splash.classList.add('is-hidden'), 1300);
+  }
 
   document.querySelectorAll('#mobileNav .nav-item[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => showView(btn.dataset.nav));

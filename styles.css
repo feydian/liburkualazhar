@@ -1049,3 +1049,43 @@ html, body {
     border: 1px solid #ddd !important;
   }
 }
+
+/* ===== Splash Intro Animation ===== */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg, #f4f7f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.splash-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+.splash-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+.splash-title {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--primary, #059669);
+}
+.splash-overlay.is-flying .splash-logo-wrap {
+  transform: translate(-42vw, -44vh) scale(0.35);
+  opacity: 0.2;
+}

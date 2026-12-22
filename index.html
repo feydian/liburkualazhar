@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Splash Intro Logo -->
+  <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
+    <div class="splash-logo-wrap">
+      <img src="logo-smpia30.png" alt="Logo SMP Islam Al Azhar 30" class="splash-logo" />
+      <div class="splash-title">Liburku Al Azhar</div>
+    </div>
+  </div>
+
   <div class="app-shell">
     <!-- Top Header -->
     <header class="topbar">
@@ -217,6 +225,7 @@
             <p>Rekap catatan ibadah liburan siswa — SMP Islam Al Azhar 30 Tasikmalaya</p>
           </div>
           <div class="head-actions">
+            <button id="btnWaReport" class="btn btn-outline" type="button">💬 Laporan Grup WA</button>
             <button id="btnExportCsv" class="btn btn-primary" type="button">⬇️ Ekspor Excel (CSV)</button>
             <button id="btnExportPdf" class="btn btn-accent" type="button">🖨️ Cetak / PDF</button>
           </div>
