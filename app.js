@@ -4,6 +4,7 @@
 const SCHOOL_NAME = 'SMP Islam Al Azhar 30 Tasikmalaya';
 const CITY_NAME = 'Kota Tasikmalaya';
 const TOTAL_DAYS = 14;
+const PROGRAM_START_DATE = '2026-12-23'; // Hari ke-1 (WIB)
 const MAX_PHOTO_KB = 150; // batas aman untuk D1 5 GB
 
 // Daftar 9 kegiatan harian & jadwal sholat patokan Kota Tasikmalaya (WIB)
