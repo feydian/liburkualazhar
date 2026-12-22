@@ -123,6 +123,15 @@ function getWibNow() {
   return new Date(str);
 }
 
+function getCurrentProgramDay() {
+  const now = getWibNow();
+  const [y, m, d] = PROGRAM_START_DATE.split('-').map(Number);
+  const start = new Date(y, m - 1, d);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.floor((today - start) / 86400000) + 1;
+  return Math.min(TOTAL_DAYS, Math.max(1, diffDays));
+}
+
 function toMinutes(hhmm) {
   const [h, m] = hhmm.split(':').map(Number);
   return h * 60 + m;
@@ -803,6 +812,13 @@ function drawDiamond(ctx, cx, cy, r) {
 
 // ===== Event Wiring =====
 document.addEventListener('DOMContentLoaded', () => {
+  const curDay = getCurrentProgramDay();
+  state.selectedDay = curDay;
+  state.teacherDay = curDay;
+  state.detailDay = curDay;
+  const filterDayEl = document.getElementById('filterDay');
+  if (filterDayEl) filterDayEl.value = String(curDay);
+
   applyTheme(localStorage.getItem(THEME_KEY) || 'light');
   updateClock();
   setInterval(updateClock, 1000);
