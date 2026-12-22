@@ -895,10 +895,13 @@ document.addEventListener('DOMContentLoaded', () => {
     loginAsStudent('4033-2627001');
   });
 
-  document.getElementById('toggleDemoUnlock').addEventListener('change', (e) => {
-    state.demoUnlock = e.target.checked;
-    renderActivities();
-  });
+  const toggleDemoUnlock = document.getElementById('toggleDemoUnlock');
+  if (toggleDemoUnlock) {
+    toggleDemoUnlock.addEventListener('change', (e) => {
+      state.demoUnlock = e.target.checked;
+      renderActivities();
+    });
+  }
 
   const btnGoCert = document.getElementById('btnGoCert');
   if (btnGoCert) {
