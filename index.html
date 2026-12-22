@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Liburku Al Azhar — SMP Islam Al Azhar 30 Tasikmalaya</title>
+  <meta name="description" content="Catatan Harian Ibadah Liburan Siswa SMP Islam Al Azhar 30 Tasikmalaya — Sholat 5 Waktu, Tahajjud, Dhuha, Tahfiz, Bukti Foto & Sertifikat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="btnHome" type="button" aria-label="Kembali ke beranda">
+          <span class="brand-badge">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 3L21.5 11.5L30.5 11.5L23.2 17L26 25.8L18 20.4L10 25.8L12.8 17L5.5 11.5L14.5 11.5L18 3Z" fill="currentColor" opacity="0.2"/>
+              <path d="M18 5L29 12V24L18 31L7 24V12L18 5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="18" cy="18" r="4.5" stroke="#34d399" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Liburku Al Azhar</strong>
+            <small>SMP Islam Al Azhar 30 Tasikmalaya</small>
+          </span>
+        </button>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeToggle" type="button" title="Ganti mode terang/gelap" aria-label="Ganti tema">
+            <span id="themeIcon">🌙</span>
+          </button>
+          <button class="pill-btn hidden" id="btnLogout" type="button">Keluar</button>
+        </div>
+      </div>
+      <div class="batik-strip" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- 1. LOGIN VIEW -->
+      <section id="viewLogin" class="view">
+        <div class="hero-card batik-overlay">
+          <div class="hero-content">
+            <span class="hero-tag">Program 14 Hari Liburan • Kota Tasikmalaya</span>
+            <h1>Catatan Harian Ibadah Liburan Siswa</h1>
+            <p>
+              Pantau <strong>Sholat 5 Waktu</strong>, <strong>Tahajjud</strong>, <strong>Dhuha</strong>, dan
+              <strong>Tahfiz</strong> dengan penguncian jadwal otomatis agar anak tetap jujur dan amanah.
+            </p>
+            <div class="hero-chips">
+              <span>⏱️ Kunci Jadwal Sholat</span>
+              <span>📸 Foto &lt; 500 KB</span>
+              <span>🏆 Sertifikat Otomatis</span>
+            </div>
+          </div>
+          <div class="hero-clock-box">
+            <small>Waktu Kota Tasikmalaya (WIB)</small>
+            <div id="heroClock" class="clock-big">--:--:--</div>
+            <div id="heroDate" class="clock-date">Memuat tanggal...</div>
+          </div>
+        </div>
+
+        <div class="login-grid">
+          <!-- Student Login Card -->
+          <div class="card login-card">
+            <div class="card-head">
+              <h2>Masuk Siswa</h2>
+              <p>Scan QR pada kartu pelajar (NIS) atau masukkan NIS secara manual.</p>
+            </div>
+
+            <button id="btnOpenScanner" class="btn btn-primary btn-block" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+                <rect x="7" y="7" width="10" height="10" rx="1"/>
+              </svg>
+              Scan QR Kartu Pelajar (NIS)
+            </button>
+
+            <div class="divider"><span>atau ketik NIS manual</span></div>
+
+            <form id="formLoginSiswa" class="form-stack">
+              <label for="inputNis" class="sr-only">Nomor Induk Siswa (NIS)</label>
+              <input id="inputNis" class="input" type="text" inputmode="numeric" placeholder="Contoh: 2026001" required />
+              <button class="btn btn-outline btn-block" type="submit">Masuk dengan NIS</button>
+            </form>
+
+            <div class="demo-row">
+              <span>Coba cepat:</span>
+              <button type="button" class="chip-btn" data-demo-nis="2026001">Aisyah (7A)</button>
+              <button type="button" class="chip-btn" data-demo-nis="2026002">Rafi (8A)</button>
+            </div>
+          </div>
+
+          <!-- Teacher Login Card -->
+          <div class="card login-card batik-corner">
+            <div class="card-head">
+              <h2>Portal Wali Kelas</h2>
+              <p>Pantau rekap harian 170 siswa, periksa bukti foto, ekspor laporan, dan kelola sertifikat.</p>
+            </div>
+
+            <div class="mini-stats">
+              <div><strong>170+</strong><span>Siswa</span></div>
+              <div><strong>6</strong><span>Kelas (Sementara)</span></div>
+              <div><strong>14</strong><span>Hari</span></div>
+            </div>
+
+            <button id="btnLoginGuru" class="btn btn-accent btn-block" type="button">
+              Masuk Dashboard Wali Kelas
+            </button>
+            <p class="helper-text">* Daftar kelas sementara: 7A, 7B, 8A, 8B, 9A, 9B (mudah diubah nanti).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. STUDENT DASHBOARD -->
+      <section id="viewSiswa" class="view hidden">
+        <div class="student-banner batik-overlay">
+          <div class="student-info">
+            <span class="badge-green" id="studentClassBadge">Kelas 7A</span>
+            <h2 id="studentName">Nama Siswa</h2>
+            <p id="studentMeta">NIS: - • Kota Tasikmalaya</p>
+          </div>
+          <div class="progress-summary">
+            <div class="progress-ring-wrap">
+              <strong id="overallPct">0%</strong>
+              <span>14 Hari</span>
+            </div>
+            <button id="btnGoCert" class="btn btn-cert-sm" type="button">🏆 Sertifikat</button>
+          </div>
+        </div>
+
+        <!-- Live Schedule Bar -->
+        <div class="schedule-bar card">
+          <div class="schedule-left">
+            <span class="dot-live"></span>
+            <div>
+              <strong id="liveTimeLabel">WIB --:--:--</strong>
+              <small id="activeWindowLabel">Memeriksa jadwal sholat Tasikmalaya...</small>
+            </div>
+          </div>
+          <label class="toggle-wrap" title="Untuk simulasi tampilan semua kartu terbuka saat uji coba">
+            <input type="checkbox" id="toggleDemoUnlock" />
+            <span>Mode Simulasi (Buka Semua)</span>
+          </label>
+        </div>
+
+        <!-- 14-Day Strip -->
+        <div class="day-strip-wrap">
+          <div class="day-strip" id="dayStrip"></div>
+        </div>
+
+        <!-- 8 Activities Grid -->
+        <div class="section-heading">
+          <div>
+            <h3>Kegiatan Harian — <span id="selectedDayTitle">Hari ke-1</span></h3>
+            <p>Isi sesuai jadwal sholat Kota Tasikmalaya. Foto otomatis dikompres &lt; 500 KB.</p>
+          </div>
+          <div class="day-score" id="dayScoreBadge">0 / 8 Selesai</div>
+        </div>
+
+        <div class="activity-grid" id="activityGrid"></div>
+      </section>
+
+      <!-- 3. TEACHER DASHBOARD -->
+      <section id="viewGuru" class="view hidden">
+        <div class="section-heading">
+          <div>
+            <h2>Dashboard Wali Kelas</h2>
+            <p>Rekap catatan ibadah liburan siswa — SMP Islam Al Azhar 30 Tasikmalaya</p>
+          </div>
+          <div class="head-actions">
+            <button id="btnExportCsv" class="btn btn-primary" type="button">⬇️ Ekspor CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>Total Siswa</span>
+            <strong id="kpiTotalSiswa">0</strong>
+            <small>Kelas sementara 7A–9B</small>
+          </div>
+          <div class="kpi-card">
+            <span>Kepatuhan Hari Ini</span>
+            <strong id="kpiAvgToday">0%</strong>
+            <small>Rata-rata 8 kegiatan</small>
+          </div>
+          <div class="kpi-card">
+            <span>Bukti Foto Masuk</span>
+            <strong id="kpiPhotos">0</strong>
+            <small>Terkompres &lt; 500 KB</small>
+          </div>
+          <div class="kpi-card kpi-accent">
+            <span>Layak Sertifikat</span>
+            <strong id="kpiCertReady">0</strong>
+            <small>Kehadiran ≥ 85%</small>
+          </div>
+        </div>
+
+        <div class="card filter-bar">
+          <select id="filterKelas" class="input">
+            <option value="ALL">Semua Kelas (Sementara)</option>
+            <option value="7A">Kelas 7A</option>
+            <option value="7B">Kelas 7B</option>
+            <option value="8A">Kelas 8A</option>
+            <option value="8B">Kelas 8B</option>
+            <option value="9A">Kelas 9A</option>
+            <option value="9B">Kelas 9B</option>
+          </select>
+          <input id="filterSearch" class="input" type="search" placeholder="Cari nama siswa atau NIS..." />
+        </div>
+
+        <div class="card table-card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Siswa</th>
+                  <th>Kelas</th>
+                  <th>Progress 14 Hari</th>
+                  <th>Hari Ini</th>
+                  <th>Status Sertifikat</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CERTIFICATE VIEW -->
+      <section id="viewSertifikat" class="view hidden">
+        <div class="section-heading">
+          <div>
+            <h2>Sertifikat Apresiasi Ibadah Liburan</h2>
+            <p>Otomatis dibuat untuk siswa yang konsisten selama 14 hari.</p>
+          </div>
+          <div class="head-actions">
+            <button id="btnBackFromCert" class="btn btn-outline" type="button">← Kembali</button>
+            <button id="btnDownloadCert" class="btn btn-accent" type="button">⬇️ Unduh Sertifikat (PNG)</button>
+          </div>
+        </div>
+
+        <div class="card cert-stage">
+          <canvas id="certCanvas" width="1200" height="850"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Nav (visible when student logged in) -->
+    <nav class="mobile-nav hidden" id="mobileNav">
+      <button type="button" class="nav-item active" data-nav="viewSiswa">
+        <span>🕌</span><small>Jurnal</small>
+      </button>
+      <button type="button" class="nav-item" data-nav="viewSertifikat">
+        <span>🏆</span><small>Sertifikat</small>
+      </button>
+      <button type="button" class="nav-item" id="mobileNavLogout">
+        <span>🚪</span><small>Keluar</small>
+      </button>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>© 2026 Liburku Al Azhar • SMP Islam Al Azhar 30 Tasikmalaya</span>
+      <span>Target Hosting: <strong>liburkualazhar.pages.dev</strong></span>
+    </footer>
+  </div>
+
+  <!-- MODAL: QR Scanner -->
+  <div id="modalScanner" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="scannerTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="scannerTitle">Scan QR Kartu Pelajar</h3>
+        <button class="icon-btn" id="btnCloseScanner" type="button">✕</button>
+      </div>
+      <div class="scanner-box">
+        <div id="qrReader"></div>
+        <p class="helper-text" id="qrStatus">Arahkan kamera HP ke QR Code NIS siswa.</p>
+      </div>
+      <div class="modal-foot">
+        <button id="btnSimScan" class="btn btn-outline btn-block" type="button">Simulasi Scan (2026001)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Activity Submission (Photo Compression < 500KB) -->
+  <div id="modalActivity" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="actModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="actModalTitle">Isi Kegiatan</h3>
+        <button class="icon-btn" id="btnCloseActivity" type="button">✕</button>
+      </div>
+
+      <form id="formActivity" class="form-stack">
+        <div class="act-meta-pill" id="actModalMeta"></div>
+
+        <div id="tahfizFields" class="hidden form-stack">
+          <div>
+            <label class="field-label" for="inputSurah">Surah &amp; Ayat</label>
+            <input id="inputSurah" class="input" type="text" placeholder="Contoh: Al-Mulk ayat 1–10" />
+          </div>
+          <div>
+            <label class="field-label" for="inputCatatan">Catatan / Target Murojaah</label>
+            <textarea id="inputCatatan" class="input" rows="2" placeholder="Lancar / perlu diulang..."></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="inputPhoto">Bukti Foto (Otomatis dikompres &lt; 500 KB)</label>
+          <input id="inputPhoto" class="input-file" type="file" accept="image/*" capture="environment" />
+          <div id="photoPreviewWrap" class="photo-preview hidden">
+            <img id="photoPreview" alt="Pratinjau bukti foto" />
+            <div class="compress-badge" id="compressInfo">Siap diunggah</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Simpan Laporan Kegiatan</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
