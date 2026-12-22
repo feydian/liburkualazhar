@@ -659,6 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btnChooseMurid').addEventListener('click', () => showLoginStep('siswa'));
   document.getElementById('btnChooseWalas').addEventListener('click', () => showLoginStep('guru'));
+  document.getElementById('btnBackFromRole').addEventListener('click', () => showLoginStep('welcome'));
   document.getElementById('btnBackFromSiswa').addEventListener('click', () => showLoginStep('role'));
   document.getElementById('btnBackFromGuru').addEventListener('click', () => showLoginStep('role'));
 
@@ -817,11 +818,11 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   });
 
-  // Splash intro: logo di tengah lalu terbang ke pojok kiri atas
+  // Splash intro: logo di tengah ~3 detik lalu terbang ke pojok kiri atas
   const splash = document.getElementById('splashOverlay');
   if (splash) {
-    setTimeout(() => splash.classList.add('is-flying'), 650);
-    setTimeout(() => splash.classList.add('is-hidden'), 1300);
+    setTimeout(() => splash.classList.add('is-flying'), 2300);
+    setTimeout(() => splash.classList.add('is-hidden'), 3000);
   }
 
   document.querySelectorAll('#mobileNav .nav-item[data-nav]').forEach((btn) => {
