@@ -15,7 +15,19 @@ const ACTIVITIES = [
   { id: 'ashar',    name: 'Sholat Ashar',    type: 'Wajib',  icon: '🌤️', start: '15:10', end: '17:58', windowText: '15:10 – sebelum Maghrib (17:58 WIB)' },
   { id: 'maghrib',  name: 'Sholat Maghrib',  type: 'Wajib',  icon: '🌇', start: '17:58', end: '19:12', windowText: '17:58 – sebelum Isya (19:12 WIB)' },
   { id: 'isya',     name: 'Sholat Isya',     type: 'Wajib',  icon: '🌃', start: '19:12', end: '23:59', windowText: '19:12 – 23:59 WIB' },
-  { id: 'tahfiz',   name: 'Tahfiz Al-Qur’an', type: 'Harian', icon: '📖', start: '00:00', end: '23:59', windowText: 'Fleksibel sepanjang hari (00:00 – 23:59 WIB)' },
+  { id: 'tahfiz',     name: 'Tahfiz Al-Qur’an',   type: 'Harian',  icon: '📖', start: '00:00', end: '23:59', windowText: 'Fleksibel sepanjang hari (00:00 – 23:59 WIB)' },
+  { id: 'bantu_ortu', name: 'Membantu Orang Tua', type: 'Positif', icon: '🤝', start: '00:00', end: '23:59', windowText: 'Fleksibel sepanjang hari (00:00 – 23:59 WIB)' },
+];
+
+// Akun Wali Kelas (username & password dapat disesuaikan dengan nama walas masing-masing)
+const WALAS_ACCOUNTS = [
+  { username: 'walas7a', password: '123', name: 'Wali Kelas 7-A', kelas: '7-A' },
+  { username: 'walas7b', password: '123', name: 'Wali Kelas 7-B', kelas: '7-B' },
+  { username: 'walas8a', password: '123', name: 'Wali Kelas 8-A', kelas: '8-A' },
+  { username: 'walas8b', password: '123', name: 'Wali Kelas 8-B', kelas: '8-B' },
+  { username: 'walas8c', password: '123', name: 'Wali Kelas 8-C', kelas: '8-C' },
+  { username: 'walas9a', password: '123', name: 'Wali Kelas 9-A', kelas: '9-A' },
+  { username: 'walas9b', password: '123', name: 'Wali Kelas 9-B', kelas: '9-B' },
 ];
 
 // Data 168 siswa SMP Islam Al Azhar 30 Tasikmalaya dimuat dari students.js
@@ -26,6 +38,7 @@ const THEME_KEY = 'liburku_alazhar_theme';
 let state = {
   role: null, // 'siswa' | 'guru'
   student: null,
+  walas: null,
   selectedDay: 1,
   demoUnlock: false,
   activeActivity: null,
@@ -575,9 +588,34 @@ document.addEventListener('DOMContentLoaded', () => {
     else showView('viewLogin');
   });
 
+  const showLoginStep = (step) => {
+    document.getElementById('stepWelcome').classList.toggle('hidden', step !== 'welcome');
+    document.getElementById('stepRole').classList.toggle('hidden', step !== 'role');
+    document.getElementById('stepLoginCards').classList.toggle('hidden', step !== 'siswa' && step !== 'guru');
+    document.getElementById('cardLoginSiswa').classList.toggle('hidden', step !== 'siswa');
+    document.getElementById('cardLoginGuru').classList.toggle('hidden', step !== 'guru');
+  };
+
+  document.getElementById('btnStartSystem').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    if (btn.classList.contains('is-launching')) return;
+    btn.classList.add('is-launching');
+    setTimeout(() => {
+      btn.classList.remove('is-launching');
+      showLoginStep('role');
+    }, 420);
+  });
+
+  document.getElementById('btnChooseMurid').addEventListener('click', () => showLoginStep('siswa'));
+  document.getElementById('btnChooseWalas').addEventListener('click', () => showLoginStep('guru'));
+  document.getElementById('btnBackFromSiswa').addEventListener('click', () => showLoginStep('role'));
+  document.getElementById('btnBackFromGuru').addEventListener('click', () => showLoginStep('role'));
+
   const logout = () => {
     state.role = null;
     state.student = null;
+    state.walas = null;
+    showLoginStep('welcome');
     showView('viewLogin');
   };
   document.getElementById('btnLogout').addEventListener('click', logout);
@@ -592,10 +630,23 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => loginAsStudent(btn.dataset.demoNis));
   });
 
-  document.getElementById('btnLoginGuru').addEventListener('click', () => {
+  document.getElementById('formLoginGuru').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('inputWalasUser').value.trim().toLowerCase();
+    const password = document.getElementById('inputWalasPass').value;
+    const account = WALAS_ACCOUNTS.find(
+      (acc) => acc.username.toLowerCase() === username && acc.password === password
+    );
+    if (!account) {
+      showToast('Username atau password Wali Kelas tidak sesuai.');
+      return;
+    }
     state.role = 'guru';
+    state.walas = account;
+    document.getElementById('filterKelas').value = account.kelas;
     renderTeacherDashboard();
     showView('viewGuru');
+    showToast(`Selamat datang, ${account.name}!`);
   });
 
   document.getElementById('btnOpenScanner').addEventListener('click', openScanner);

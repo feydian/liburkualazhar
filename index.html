@@ -17,11 +17,7 @@
       <div class="topbar-inner">
         <button class="brand" id="btnHome" type="button" aria-label="Kembali ke beranda">
           <span class="brand-badge">
-            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <path d="M18 3L21.5 11.5L30.5 11.5L23.2 17L26 25.8L18 20.4L10 25.8L12.8 17L5.5 11.5L14.5 11.5L18 3Z" fill="currentColor" opacity="0.2"/>
-              <path d="M18 5L29 12V24L18 31L7 24V12L18 5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-              <circle cx="18" cy="18" r="4.5" stroke="#34d399" stroke-width="2.2"/>
-            </svg>
+            <img src="logo-smpia30.png" alt="Logo SMP Islam Al Azhar 30 Tasikmalaya" style="width:100%;height:100%;object-fit:contain;border-radius:8px;" />
           </span>
           <span class="brand-text">
             <strong>Liburku Al Azhar</strong>
@@ -64,11 +60,44 @@
           </div>
         </div>
 
-        <div class="login-grid">
+        <!-- Step 1: Welcome / Mulai -->
+        <div id="stepWelcome" class="card welcome-card">
+          <div class="welcome-badge">🌙 Program 14 Hari Liburan</div>
+          <h2>Selamat Datang di Liburku Al Azhar</h2>
+          <p>Catat ibadah harian dan kegiatan positif membantu orang tua dengan mudah dan amanah.</p>
+          <button id="btnStartSystem" class="btn btn-primary btn-start-pulse" type="button">
+            <span class="btn-start-text">Mulai</span>
+            <span class="btn-start-icon" aria-hidden="true">➜</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Pilih Peran (Murid / Wali Kelas) -->
+        <div id="stepRole" class="role-select-wrap hidden">
+          <div class="role-select-head">
+            <h2>Masuk Sebagai</h2>
+            <p>Pilih peran Anda untuk melanjutkan ke sistem.</p>
+          </div>
+          <div class="role-grid">
+            <button id="btnChooseMurid" class="card role-card" type="button">
+              <span class="role-icon">🎒</span>
+              <strong>Murid</strong>
+              <small>Scan QR Kartu Pelajar atau ketik NIS manual</small>
+            </button>
+            <button id="btnChooseWalas" class="card role-card" type="button">
+              <span class="role-icon">👩‍🏫</span>
+              <strong>Wali Kelas</strong>
+              <small>Masuk dengan username dan password walas</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Form Login sesuai peran -->
+        <div id="stepLoginCards" class="login-single-wrap hidden">
           <!-- Student Login Card -->
-          <div class="card login-card">
+          <div id="cardLoginSiswa" class="card login-card hidden">
+            <button id="btnBackFromSiswa" class="btn-back-link" type="button">← Kembali pilih peran</button>
             <div class="card-head">
-              <h2>Masuk Siswa</h2>
+              <h2>Masuk Murid</h2>
               <p>Scan QR pada kartu pelajar (NIS) atau masukkan NIS secara manual.</p>
             </div>
 
@@ -96,10 +125,11 @@
           </div>
 
           <!-- Teacher Login Card -->
-          <div class="card login-card batik-corner">
+          <div id="cardLoginGuru" class="card login-card batik-corner hidden">
+            <button id="btnBackFromGuru" class="btn-back-link" type="button">← Kembali pilih peran</button>
             <div class="card-head">
               <h2>Portal Wali Kelas</h2>
-              <p>Pantau rekap harian 170 siswa, periksa bukti foto, ekspor laporan, dan kelola sertifikat.</p>
+              <p>Pantau rekap harian 168 siswa, periksa bukti foto, ekspor laporan, dan kelola sertifikat.</p>
             </div>
 
             <div class="mini-stats">
@@ -108,9 +138,15 @@
               <div><strong>14</strong><span>Hari</span></div>
             </div>
 
-            <button id="btnLoginGuru" class="btn btn-accent btn-block" type="button">
-              Masuk Dashboard Wali Kelas
-            </button>
+            <form id="formLoginGuru" class="form-stack">
+              <label for="inputWalasUser" class="sr-only">Username Wali Kelas</label>
+              <input id="inputWalasUser" class="input" type="text" placeholder="Username (contoh: walas7a)" required />
+              <label for="inputWalasPass" class="sr-only">Password Wali Kelas</label>
+              <input id="inputWalasPass" class="input" type="password" placeholder="Password" required />
+              <button id="btnLoginGuru" class="btn btn-accent btn-block" type="submit">
+                Masuk Dashboard Wali Kelas
+              </button>
+            </form>
             <p class="helper-text">* Kelas terdaftar: 7-A, 7-B, 8-A, 8-B, 8-C, 9-A, 9-B.</p>
           </div>
         </div>
@@ -159,7 +195,7 @@
             <h3>Kegiatan Harian — <span id="selectedDayTitle">Hari ke-1</span></h3>
             <p>Isi sesuai jadwal sholat Kota Tasikmalaya. Foto otomatis dikompres &lt; 500 KB.</p>
           </div>
-          <div class="day-score" id="dayScoreBadge">0 / 8 Selesai</div>
+          <div class="day-score" id="dayScoreBadge">0 / 9 Selesai</div>
         </div>
 
         <div class="activity-grid" id="activityGrid"></div>
@@ -186,7 +222,7 @@
           <div class="kpi-card">
             <span>Kepatuhan Hari Ini</span>
             <strong id="kpiAvgToday">0%</strong>
-            <small>Rata-rata 8 kegiatan</small>
+            <small>Rata-rata 9 kegiatan</small>
           </div>
           <div class="kpi-card">
             <span>Bukti Foto Masuk</span>
