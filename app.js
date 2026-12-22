@@ -4,7 +4,7 @@
 const SCHOOL_NAME = 'SMP Islam Al Azhar 30 Tasikmalaya';
 const CITY_NAME = 'Kota Tasikmalaya';
 const TOTAL_DAYS = 14;
-const MAX_PHOTO_KB = 480; // batas aman di bawah 500 KB
+const MAX_PHOTO_KB = 150; // batas aman untuk D1 5 GB
 
 // Daftar 8 kegiatan harian & jadwal sholat patokan Kota Tasikmalaya (WIB)
 const ACTIVITIES = [
@@ -79,7 +79,7 @@ async function syncLogsFromServer(nis = null) {
       if (!state.logs[key]) state.logs[key] = {};
       state.logs[key][row.activity_id] = {
         note: row.note || '',
-        photo: row.photo_key ? `/api/photo/${encodeURIComponent(row.photo_key)}` : (state.logs[key][row.activity_id]?.photo || null),
+        photo: row.photo_data || (state.logs[key][row.activity_id]?.photo || null),
         time: row.updated_at || row.created_at,
       };
     });

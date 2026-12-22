@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS activity_logs (
   activity_id TEXT NOT NULL,
   note TEXT DEFAULT '',
   photo_key TEXT DEFAULT NULL,
+  photo_data TEXT DEFAULT NULL,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   UNIQUE(nis, day, activity_id)

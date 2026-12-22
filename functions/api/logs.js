@@ -1,7 +1,6 @@
 // Cloudflare Pages Function: /api/logs
-// Bindings required in Cloudflare Pages Settings -> Functions:
+// Binding required in Cloudflare Pages Settings -> Functions:
 //   - DB (D1 Database)
-//   - PHOTOS (R2 Bucket)
 
 export async function onRequestGet({ request, env }) {
   try {
@@ -14,11 +13,11 @@ export async function onRequestGet({ request, env }) {
     let stmt;
     if (nis) {
       stmt = env.DB.prepare(
-        'SELECT nis, day, activity_id, note, photo_key, created_at, updated_at FROM activity_logs WHERE nis = ?'
+        'SELECT nis, day, activity_id, note, photo_data, created_at, updated_at FROM activity_logs WHERE nis = ?'
       ).bind(nis);
     } else {
       stmt = env.DB.prepare(
-        'SELECT nis, day, activity_id, note, photo_key, created_at, updated_at FROM activity_logs'
+        'SELECT nis, day, activity_id, note, photo_data, created_at, updated_at FROM activity_logs'
       );
     }
 
@@ -42,41 +41,25 @@ export async function onRequestPost({ request, env }) {
       return Response.json({ ok: false, error: 'Missing nis, day, or activity_id' }, { status: 400 });
     }
 
-    let photoKey = null;
-    if (photoData && typeof photoData === 'string' && photoData.startsWith('data:image/') && env.PHOTOS) {
-      const [meta, base64] = photoData.split(',');
-      const mimeMatch = meta.match(/data:(image\/[a-zA-Z0-9+.-]+);base64/);
-      const contentType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-      const ext = contentType.split('/')[1] || 'jpg';
-      photoKey = `${nis}_d${day}_${activity_id}.${ext}`;
-
-      const binaryStr = atob(base64);
-      const bytes = new Uint8Array(binaryStr.length);
-      for (let i = 0; i < binaryStr.length; i++) {
-        bytes[i] = binaryStr.charCodeAt(i);
-      }
-
-      await env.PHOTOS.put(photoKey, bytes.buffer, {
-        httpMetadata: { contentType },
-      });
-    }
+    const cleanPhoto =
+      photoData && typeof photoData === 'string' && photoData.startsWith('data:image/')
+        ? photoData
+        : null;
 
     const now = new Date().toISOString();
     await env.DB.prepare(
-      `INSERT INTO activity_logs (nis, day, activity_id, note, photo_key, created_at, updated_at)
+      `INSERT INTO activity_logs (nis, day, activity_id, note, photo_data, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(nis, day, activity_id) DO UPDATE SET
          note = excluded.note,
-         photo_key = COALESCE(excluded.photo_key, activity_logs.photo_key),
+         photo_data = COALESCE(excluded.photo_data, activity_logs.photo_data),
          updated_at = excluded.updated_at`
     )
-      .bind(nis, Number(day), activity_id, note, photoKey, now, now)
+      .bind(nis, Number(day), activity_id, note, cleanPhoto, now, now)
       .run();
 
     return Response.json({
       ok: true,
-      photo_key: photoKey,
-      photo_url: photoKey ? `/api/photo/${encodeURIComponent(photoKey)}` : null,
       updated_at: now,
     });
   } catch (err) {
