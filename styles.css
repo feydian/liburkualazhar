@@ -1089,3 +1089,15 @@ html, body {
   transform: translate(-42vw, -44vh) scale(0.35);
   opacity: 0.2;
 }
+
+/* ===== Dark Mode Role Card Text Fix ===== */
+.role-card {
+  color: inherit;
+}
+[data-theme="dark"] .role-card {
+  color: #f8fafc;
+}
+[data-theme="dark"] .role-card small {
+  color: #cbd5e1;
+  opacity: 0.9;
+}
