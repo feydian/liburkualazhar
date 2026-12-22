@@ -6,28 +6,31 @@ const CITY_NAME = 'Kota Tasikmalaya';
 const TOTAL_DAYS = 14;
 const MAX_PHOTO_KB = 150; // batas aman untuk D1 5 GB
 
-// Daftar 8 kegiatan harian & jadwal sholat patokan Kota Tasikmalaya (WIB)
+// Daftar 9 kegiatan harian & jadwal sholat patokan Kota Tasikmalaya (WIB)
 const ACTIVITIES = [
-  { id: 'tahajjud', name: 'Sholat Tahajjud', type: 'Sunnah', icon: '🌙', start: '01:00', end: '04:08', windowText: '01:00 – sebelum Subuh (04:08 WIB)' },
-  { id: 'subuh',    name: 'Sholat Subuh',    type: 'Wajib',  icon: '🌅', start: '04:08', end: '05:25', windowText: '04:08 – batas Syuruq (05:25 WIB)' },
-  { id: 'dhuha',    name: 'Sholat Dhuha',    type: 'Sunnah', icon: '☀️', start: '05:45', end: '11:45', windowText: '05:45 – sebelum Dzuhur (11:45 WIB)' },
-  { id: 'dzuhur',   name: 'Sholat Dzuhur',   type: 'Wajib',  icon: '🕛', start: '11:48', end: '15:10', windowText: '11:48 – sebelum Ashar (15:10 WIB)' },
-  { id: 'ashar',    name: 'Sholat Ashar',    type: 'Wajib',  icon: '🌤️', start: '15:10', end: '17:58', windowText: '15:10 – sebelum Maghrib (17:58 WIB)' },
-  { id: 'maghrib',  name: 'Sholat Maghrib',  type: 'Wajib',  icon: '🌇', start: '17:58', end: '19:12', windowText: '17:58 – sebelum Isya (19:12 WIB)' },
-  { id: 'isya',     name: 'Sholat Isya',     type: 'Wajib',  icon: '🌃', start: '19:12', end: '23:59', windowText: '19:12 – 23:59 WIB' },
-  { id: 'tahfiz',     name: 'Tahfiz Al-Qur’an',   type: 'Harian',  icon: '📖', start: '00:00', end: '23:59', windowText: 'Fleksibel sepanjang hari (00:00 – 23:59 WIB)' },
-  { id: 'bantu_ortu', name: 'Membantu Orang Tua', type: 'Positif', icon: '🤝', start: '00:00', end: '23:59', windowText: 'Fleksibel sepanjang hari (00:00 – 23:59 WIB)' },
+  { id: 'tahajjud',   name: 'Sholat Tahajjud',    shortLabel: 'Tahajjud',  type: 'Sunnah',  icon: '🌙', start: '01:00', end: '04:08', windowText: '01:00 – sebelum Subuh (04:08 WIB)' },
+  { id: 'subuh',      name: 'Sholat Subuh',       shortLabel: 'Subuh',     type: 'Wajib',   icon: '🌅', start: '04:08', end: '05:25', windowText: '04:08 – batas Syuruq (05:25 WIB)' },
+  { id: 'dhuha',      name: 'Sholat Dhuha',       shortLabel: 'Dhuha',     type: 'Sunnah',  icon: '☀️', start: '05:45', end: '11:45', windowText: '05:45 – sebelum Dzuhur (11:45 WIB)' },
+  { id: 'dzuhur',     name: 'Sholat Dzuhur',      shortLabel: 'Dzuhur',    type: 'Wajib',   icon: '🕛', start: '11:48', end: '15:10', windowText: '11:48 – sebelum Ashar (15:10 WIB)' },
+  { id: 'ashar',      name: 'Sholat Ashar',       shortLabel: 'Ashar',     type: 'Wajib',   icon: '🌤️', start: '15:10', end: '17:58', windowText: '15:10 – sebelum Maghrib (17:58 WIB)' },
+  { id: 'maghrib',    name: 'Sholat Maghrib',     shortLabel: 'Maghrib',   type: 'Wajib',   icon: '🌇', start: '17:58', end: '19:12', windowText: '17:58 – sebelum Isya (19:12 WIB)' },
+  { id: 'isya',       name: 'Sholat Isya',        shortLabel: 'Isya',      type: 'Wajib',   icon: '🌃', start: '19:12', end: '23:59', windowText: '19:12 – 23:59 WIB' },
+  { id: 'tahfiz',     name: 'Tahfiz Al-Qur’an',   shortLabel: 'Tahfiz',    type: 'Harian',  icon: '📖', start: '00:00', end: '23:59', windowText: 'Fleksibel sepanjang hari (00:00 – 23:59 WIB)' },
+  { id: 'bantu_ortu', name: 'Membantu Orang Tua', shortLabel: 'Orang Tua', type: 'Positif', icon: '🤝', start: '00:00', end: '23:59', windowText: 'Fleksibel sepanjang hari (00:00 – 23:59 WIB)' },
 ];
 
-// Akun Wali Kelas (sesuai nama walas masing-masing)
+const CLASSES = ['7-A', '7-B', '8-A', '8-B', '8-C', '9-A', '9-B'];
+
+// Akun Wali Kelas & Admin (sesuai nama walas masing-masing)
 const WALAS_ACCOUNTS = [
-  { username: 'Anisa',    password: 'smpia@30', name: 'Wali Kelas 7-A (Anisa)',    kelas: '7-A' },
-  { username: 'Irma',     password: 'smpia@30', name: 'Wali Kelas 7-B (Irma)',     kelas: '7-B' },
-  { username: 'Sylvia',   password: 'smpia@30', name: 'Wali Kelas 8-A (Sylvia)',   kelas: '8-A' },
-  { username: 'Farha',    password: 'smpia@30', name: 'Wali Kelas 8-B (Farha)',    kelas: '8-B' },
-  { username: 'Yeni',     password: 'smpia@30', name: 'Wali Kelas 8-C (Yeni)',     kelas: '8-C' },
-  { username: 'Eka',      password: 'smpia@30', name: 'Wali Kelas 9-A (Eka)',      kelas: '9-A' },
-  { username: 'Berliani', password: 'smpia@30', name: 'Wali Kelas 9-B (Berliani)', kelas: '9-B' },
+  { username: 'Admin',    password: 'smpia@30', name: 'Admin Sekolah (Semua Kelas)', kelas: 'ALL', role: 'admin' },
+  { username: 'Anisa',    password: 'smpia@30', name: 'Wali Kelas 7-A (Anisa)',      kelas: '7-A', role: 'walas' },
+  { username: 'Irma',     password: 'smpia@30', name: 'Wali Kelas 7-B (Irma)',       kelas: '7-B', role: 'walas' },
+  { username: 'Sylvia',   password: 'smpia@30', name: 'Wali Kelas 8-A (Sylvia)',     kelas: '8-A', role: 'walas' },
+  { username: 'Farha',    password: 'smpia@30', name: 'Wali Kelas 8-B (Farha)',      kelas: '8-B', role: 'walas' },
+  { username: 'Yeni',     password: 'smpia@30', name: 'Wali Kelas 8-C (Yeni)',       kelas: '8-C', role: 'walas' },
+  { username: 'Eka',      password: 'smpia@30', name: 'Wali Kelas 9-A (Eka)',        kelas: '9-A', role: 'walas' },
+  { username: 'Berliani', password: 'smpia@30', name: 'Wali Kelas 9-B (Berliani)',   kelas: '9-B', role: 'walas' },
 ];
 
 // Data 168 siswa SMP Islam Al Azhar 30 Tasikmalaya dimuat dari students.js
@@ -40,6 +43,7 @@ let state = {
   student: null,
   walas: null,
   selectedDay: 1,
+  teacherDay: 1,
   demoUnlock: false,
   activeActivity: null,
   compressedPhotoData: null,
@@ -47,6 +51,8 @@ let state = {
   logs: loadLogs(),
   qrInstance: null,
   certStudent: null,
+  detailStudent: null,
+  detailDay: 1,
 };
 
 // ===== Utility Functions =====
@@ -146,7 +152,12 @@ function getDayLogs(nis, day) {
   return state.logs[getStudentLogKey(nis, day)] || {};
 }
 
-function computeStudentProgress(student) {
+function getMissingActivities(nis, day) {
+  const dayLogs = getDayLogs(nis, day);
+  return ACTIVITIES.filter((act) => !dayLogs[act.id]);
+}
+
+function computeStudentProgress(student, day = state.selectedDay) {
   let filled = 0;
   let photos = 0;
   for (let d = 1; d <= TOTAL_DAYS; d++) {
@@ -156,10 +167,11 @@ function computeStudentProgress(student) {
     photos += keys.filter((k) => Boolean(dl[k]?.photo)).length;
   }
   const realPct = Math.round((filled / (TOTAL_DAYS * ACTIVITIES.length)) * 100);
-  // Untuk demo, tampilkan progres gabungan jika user belum mengisi semua 14 hari
-  const displayPct = Math.min(100, Math.max(realPct, student.basePct || 0));
-  const todayCount = Object.keys(getDayLogs(student.nis, state.selectedDay)).length;
-  return { filled, photos, realPct, displayPct, todayCount };
+  const displayPct = realPct;
+  const dayLogs = getDayLogs(student.nis, day);
+  const todayCount = Object.keys(dayLogs).length;
+  const todayPhotos = Object.keys(dayLogs).filter((k) => Boolean(dayLogs[k]?.photo)).length;
+  return { filled, photos, realPct, displayPct, todayCount, todayPhotos };
 }
 
 function showToast(msg) {
@@ -268,7 +280,7 @@ function renderDayStrip() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `day-pill ${d === state.selectedDay ? 'active' : ''}`;
-    btn.innerHTML = `<small>Hari</small><strong>${d}</strong><small>${done}/8</small>`;
+    btn.innerHTML = `<small>Hari</small><strong>${d}</strong><small>${done}/${ACTIVITIES.length}</small>`;
     btn.addEventListener('click', () => {
       state.selectedDay = d;
       renderDayStrip();
@@ -284,7 +296,7 @@ function renderActivities() {
   const doneCount = Object.keys(dayLogs).length;
 
   document.getElementById('selectedDayTitle').textContent = `Hari ke-${state.selectedDay}`;
-  document.getElementById('dayScoreBadge').textContent = `${doneCount} / 8 Selesai`;
+  document.getElementById('dayScoreBadge').textContent = `${doneCount} / ${ACTIVITIES.length} Selesai`;
 
   grid.innerHTML = '';
   ACTIVITIES.forEach((act) => {
@@ -431,10 +443,159 @@ function closeScanner() {
   }
 }
 
-// ===== Teacher Dashboard =====
+// ===== Student Detail & Photo Lightbox (Walas / Admin) =====
+function openPhotoLightbox(src, title, subtitle) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxTitle').textContent = title || 'Bukti Foto';
+  document.getElementById('lightboxSubtitle').textContent = subtitle || '';
+  document.getElementById('modalPhotoLightbox').classList.remove('hidden');
+}
+
+function renderStudentDetailModal() {
+  const s = state.detailStudent;
+  if (!s) return;
+  const day = Number(state.detailDay) || 1;
+  const dayLogs = getDayLogs(s.nis, day);
+  const missing = getMissingActivities(s.nis, day);
+  const doneActs = ACTIVITIES.filter((act) => Boolean(dayLogs[act.id]));
+
+  document.getElementById('detailModalTitle').textContent = s.name;
+  document.getElementById('detailModalSubtitle').textContent = `NIS: ${s.nis} • Kelas ${s.kelas}`;
+  document.getElementById('detailDaySummary').textContent = `${doneActs.length} / ${ACTIVITIES.length} Selesai`;
+  document.getElementById('detailDaySelect').value = String(day);
+
+  const missingWrap = document.getElementById('detailMissingList');
+  missingWrap.innerHTML = '';
+  if (missing.length === 0) {
+    missingWrap.innerHTML = '<span class="status-tag status-done">✓ Alhamdulillah lengkap semua kegiatan hari ini!</span>';
+  } else {
+    missing.forEach((act) => {
+      const pill = document.createElement('span');
+      pill.className = 'missing-pill';
+      pill.textContent = `${act.icon} ${act.name}`;
+      missingWrap.appendChild(pill);
+    });
+  }
+
+  const doneWrap = document.getElementById('detailDoneList');
+  doneWrap.innerHTML = '';
+  if (doneActs.length === 0) {
+    doneWrap.innerHTML = '<p class="helper-text">Belum ada laporan masuk untuk hari ini.</p>';
+  } else {
+    doneActs.forEach((act) => {
+      const entry = dayLogs[act.id];
+      const item = document.createElement('div');
+      item.className = 'detail-done-item';
+
+      const noteText = [entry.surah ? `Surah: ${entry.surah}` : '', entry.catatan || entry.note || '']
+        .filter(Boolean)
+        .join(' • ');
+      const timeLabel = entry.time ? String(entry.time).slice(0, 16).replace('T', ' ') : '-';
+
+      item.innerHTML = `
+        <div class="detail-done-item-head">
+          <strong>${act.icon} ${act.name}</strong>
+          <small style="color:var(--text-muted)">${timeLabel}</small>
+        </div>
+        ${noteText ? `<div class="detail-done-item-note">${noteText}</div>` : ''}
+        ${entry.photo ? `<img class="detail-photo-thumb" src="${entry.photo}" alt="Bukti ${act.name} - ${s.name}" />` : '<small style="color:var(--text-muted)">Tidak ada lampiran foto</small>'}
+      `;
+
+      const imgEl = item.querySelector('.detail-photo-thumb');
+      if (imgEl) {
+        imgEl.addEventListener('click', () => {
+          openPhotoLightbox(entry.photo, `${act.icon} ${act.name}`, `${s.name} • Kelas ${s.kelas} • Hari ke-${day}`);
+        });
+      }
+      doneWrap.appendChild(item);
+    });
+  }
+}
+
+function openStudentDetailModal(student, day = state.teacherDay) {
+  state.detailStudent = student;
+  state.detailDay = day;
+  const select = document.getElementById('detailDaySelect');
+  if (select.options.length === 0) {
+    for (let d = 1; d <= TOTAL_DAYS; d++) {
+      const opt = document.createElement('option');
+      opt.value = String(d);
+      opt.textContent = `Hari ke-${d}`;
+      select.appendChild(opt);
+    }
+  }
+  renderStudentDetailModal();
+  document.getElementById('modalStudentDetail').classList.remove('hidden');
+}
+
+// ===== Admin Ranking Panel =====
+function renderAdminRankings() {
+  const section = document.getElementById('adminRankingSection');
+  const isAdmin = state.walas?.role === 'admin';
+  section.classList.toggle('hidden', !isAdmin);
+  if (!isAdmin) return;
+
+  const ranked = STUDENTS.map((s) => ({
+    student: s,
+    prog: computeStudentProgress(s, state.teacherDay),
+  })).sort((a, b) => {
+    if (b.prog.filled !== a.prog.filled) return b.prog.filled - a.prog.filled;
+    if (b.prog.photos !== a.prog.photos) return b.prog.photos - a.prog.photos;
+    return a.student.name.localeCompare(b.student.name);
+  });
+
+  const overallWrap = document.getElementById('overallTopList');
+  overallWrap.innerHTML = '';
+  ranked.slice(0, 5).forEach((row, idx) => {
+    const div = document.createElement('div');
+    div.className = `rank-item ${idx === 0 ? 'rank-1' : ''}`;
+    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+    div.innerHTML = `
+      <div class="rank-item-top">
+        <span>${medal} Peringkat ${idx + 1}</span>
+        <span class="status-tag status-open">${row.student.kelas}</span>
+      </div>
+      <div class="rank-item-name">${row.student.name}</div>
+      <div class="rank-item-meta">${row.prog.filled} laporan (${row.prog.realPct}%) • ${row.prog.photos} foto</div>
+    `;
+    overallWrap.appendChild(div);
+  });
+
+  const classWrap = document.getElementById('classTopList');
+  classWrap.innerHTML = '';
+  CLASSES.forEach((kelas) => {
+    const top = ranked.find((r) => r.student.kelas === kelas);
+    if (!top) return;
+    const div = document.createElement('div');
+    div.className = 'rank-item rank-1';
+    div.innerHTML = `
+      <div class="rank-item-top">
+        <span>Kelas ${kelas}</span>
+        <span>⭐ Top 1</span>
+      </div>
+      <div class="rank-item-name">${top.student.name}</div>
+      <div class="rank-item-meta">${top.prog.filled} laporan (${top.prog.realPct}%) • ${top.prog.photos} foto</div>
+    `;
+    classWrap.appendChild(div);
+  });
+}
+
+// ===== Teacher & Admin Dashboard =====
 function renderTeacherDashboard() {
+  const isAdmin = state.walas?.role === 'admin';
   const kelasFilter = document.getElementById('filterKelas').value;
   const search = document.getElementById('filterSearch').value.trim().toLowerCase();
+  const day = Number(document.getElementById('filterDay').value) || 1;
+  state.teacherDay = day;
+
+  document.getElementById('teacherDashboardTitle').textContent = isAdmin
+    ? 'Dashboard Admin Sekolah'
+    : `Dashboard ${state.walas?.name || 'Wali Kelas'}`;
+  document.getElementById('teacherDashboardSubtitle').textContent = isAdmin
+    ? `Pantau seluruh kelas (168 siswa), peringkat paling rajin, dan cek bukti foto — Hari ke-${day}`
+    : `Rekap catatan ibadah & detail laporan belum masuk — Hari ke-${day}`;
+
+  renderAdminRankings();
 
   const filtered = STUDENTS.filter((s) => {
     const matchKelas = kelasFilter === 'ALL' || s.kelas === kelasFilter;
@@ -444,60 +605,76 @@ function renderTeacherDashboard() {
 
   let totalPct = 0;
   let totalPhotos = 0;
-  let certReady = 0;
+  let reportedToday = 0;
 
   const tbody = document.getElementById('teacherTableBody');
   tbody.innerHTML = '';
 
   filtered.forEach((s) => {
-    const prog = computeStudentProgress(s);
-    totalPct += prog.displayPct;
+    const prog = computeStudentProgress(s, day);
+    const missing = getMissingActivities(s.nis, day);
+    totalPct += prog.realPct;
     totalPhotos += prog.photos;
-    const eligible = prog.displayPct >= 85;
-    if (eligible) certReady++;
+    if (prog.todayCount > 0) reportedToday++;
+
+    const missingHtml =
+      missing.length === 0
+        ? '<span class="status-tag status-done">✓ Lengkap</span>'
+        : `<div class="missing-summary">${missing.map((m) => `<span class="missing-pill">${m.shortLabel}</span>`).join('')}</div>`;
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><strong>${s.name}</strong><br><small style="color:var(--text-muted)">NIS: ${s.nis}</small></td>
       <td><span class="status-tag status-open">${s.kelas}</span></td>
       <td>
-        <span class="bar-track"><span class="bar-fill" style="width:${prog.displayPct}%"></span></span>
-        <strong>${prog.displayPct}%</strong>
+        <span class="bar-track"><span class="bar-fill" style="width:${prog.realPct}%"></span></span>
+        <strong>${prog.realPct}%</strong> <small style="color:var(--text-muted)">(${prog.filled}/${TOTAL_DAYS * ACTIVITIES.length})</small>
       </td>
-      <td>${prog.todayCount} / 8</td>
+      <td><strong>${prog.todayCount} / ${ACTIVITIES.length}</strong></td>
+      <td>${missingHtml}</td>
+      <td><strong>${prog.photos}</strong></td>
       <td>
-        <span class="status-tag ${eligible ? 'status-done' : 'status-wait'}">
-          ${eligible ? '✓ Layak' : 'Belum'}
-        </span>
-      </td>
-      <td>
-        <button type="button" class="chip-btn" data-cert-nis="${s.nis}">Lihat Sertifikat</button>
+        <button type="button" class="chip-btn">Detail &amp; Foto</button>
       </td>
     `;
     tr.querySelector('button').addEventListener('click', () => {
-      state.certStudent = s;
-      showView('viewSertifikat');
+      openStudentDetailModal(s, day);
     });
     tbody.appendChild(tr);
   });
 
   document.getElementById('kpiTotalSiswa').textContent = filtered.length;
+  document.getElementById('kpiTotalSiswaSub').textContent = kelasFilter === 'ALL' ? 'Semua kelas (7A–9B)' : `Kelas ${kelasFilter}`;
   document.getElementById('kpiAvgToday').textContent = filtered.length ? `${Math.round(totalPct / filtered.length)}%` : '0%';
   document.getElementById('kpiPhotos').textContent = totalPhotos;
-  document.getElementById('kpiCertReady').textContent = certReady;
+  document.getElementById('kpiReportedToday').textContent = reportedToday;
+  document.getElementById('kpiReportedSub').textContent = `Dari ${filtered.length} siswa (Hari ke-${day})`;
 }
 
 function exportCsv() {
-  const rows = [['NIS', 'Nama Siswa', 'Kelas', 'Progress (%)', 'Status Sertifikat']];
-  STUDENTS.forEach((s) => {
-    const p = computeStudentProgress(s);
-    rows.push([s.nis, `"${s.name}"`, s.kelas, `${p.displayPct}%`, p.displayPct >= 85 ? 'Layak' : 'Belum']);
+  const day = Number(document.getElementById('filterDay').value) || 1;
+  const kelas = document.getElementById('filterKelas').value;
+  const list = STUDENTS.filter((s) => kelas === 'ALL' || s.kelas === kelas);
+  const rows = [['NIS', 'Nama Siswa', 'Kelas', 'Total Laporan', 'Progress (%)', 'Foto', `Hari ke-${day}`, `Belum Dilaporkan (Hari ke-${day})`]];
+  list.forEach((s) => {
+    const p = computeStudentProgress(s, day);
+    const missing = getMissingActivities(s.nis, day).map((m) => m.shortLabel).join('; ');
+    rows.push([
+      s.nis,
+      `"${s.name}"`,
+      s.kelas,
+      p.filled,
+      `${p.realPct}%`,
+      p.photos,
+      `${p.todayCount}/${ACTIVITIES.length}`,
+      `"${missing || 'Lengkap'}"`,
+    ]);
   });
   const blob = new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'rekap-liburku-alazhar-30.csv';
+  a.download = `rekap-liburku-alazhar-hari-${day}.csv`;
   a.click();
   URL.revokeObjectURL(url);
   showToast('Laporan CSV berhasil diunduh!');
@@ -696,8 +873,13 @@ document.addEventListener('DOMContentLoaded', () => {
     state.role = 'guru';
     state.walas = account;
     const filterKelasEl = document.getElementById('filterKelas');
-    filterKelasEl.value = account.kelas;
-    filterKelasEl.disabled = true;
+    if (account.role === 'admin') {
+      filterKelasEl.value = 'ALL';
+      filterKelasEl.disabled = false;
+    } else {
+      filterKelasEl.value = account.kelas;
+      filterKelasEl.disabled = true;
+    }
     renderTeacherDashboard();
     showView('viewGuru');
     showToast(`Selamat datang, ${account.name}!`);
@@ -718,10 +900,13 @@ document.addEventListener('DOMContentLoaded', () => {
     renderActivities();
   });
 
-  document.getElementById('btnGoCert').addEventListener('click', () => {
-    state.certStudent = state.student;
-    showView('viewSertifikat');
-  });
+  const btnGoCert = document.getElementById('btnGoCert');
+  if (btnGoCert) {
+    btnGoCert.addEventListener('click', () => {
+      state.certStudent = state.student;
+      showView('viewSertifikat');
+    });
+  }
 
   document.getElementById('btnBackFromCert').addEventListener('click', () => {
     showView(state.role === 'guru' ? 'viewGuru' : 'viewSiswa');
@@ -785,29 +970,55 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('filterKelas').addEventListener('change', renderTeacherDashboard);
+  document.getElementById('filterDay').addEventListener('change', renderTeacherDashboard);
   document.getElementById('filterSearch').addEventListener('input', renderTeacherDashboard);
   document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
   document.getElementById('btnExportPdf').addEventListener('click', () => {
     window.print();
   });
+  document.getElementById('btnSyncTeacher').addEventListener('click', async () => {
+    showToast('Menyinkronkan data & foto dari server...');
+    const ok = await syncLogsFromServer();
+    renderTeacherDashboard();
+    if (state.detailStudent && !document.getElementById('modalStudentDetail').classList.contains('hidden')) {
+      renderStudentDetailModal();
+    }
+    showToast(ok ? 'Data & foto berhasil disinkronkan!' : 'Gagal terhubung ke server (menampilkan data lokal).');
+  });
+  document.getElementById('btnCloseDetail').addEventListener('click', () => {
+    document.getElementById('modalStudentDetail').classList.add('hidden');
+  });
+  document.getElementById('detailDaySelect').addEventListener('change', (e) => {
+    state.detailDay = Number(e.target.value) || 1;
+    renderStudentDetailModal();
+  });
+  document.getElementById('btnCloseLightbox').addEventListener('click', () => {
+    document.getElementById('modalPhotoLightbox').classList.add('hidden');
+  });
   document.getElementById('btnWaReport').addEventListener('click', () => {
     const kelas = document.getElementById('filterKelas').value;
+    const day = Number(document.getElementById('filterDay').value) || 1;
     const list = STUDENTS.filter((s) => kelas === 'ALL' || s.kelas === kelas);
-    const notReported = list.filter((s) => computeStudentProgress(s).todayCount === 0);
+    const incomplete = list
+      .map((s) => ({ student: s, missing: getMissingActivities(s.nis, day) }))
+      .filter((item) => item.missing.length > 0);
     const todayStr = getWibNow().toLocaleDateString('id-ID', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
     });
     const kelasLabel = kelas === 'ALL' ? 'Semua Kelas' : `Kelas ${kelas}`;
 
-    let msg = `Assalamu'alaikum Wr. Wb.\n*Laporan Harian Liburku Al Azhar — ${kelasLabel}*\nTanggal: ${todayStr}\n\n`;
-    if (notReported.length === 0) {
-      msg += `Alhamdulillah, seluruh ananda (${list.length} siswa) sudah mengisi laporan hari ini. Terima kasih Ayah/Bunda.`;
+    let msg = `Assalamu'alaikum Wr. Wb.\n*Laporan Harian Liburku Al Azhar — ${kelasLabel}*\nHari ke-${day} • ${todayStr}\n\n`;
+    if (incomplete.length === 0) {
+      msg += `Alhamdulillah, seluruh ananda (${list.length} siswa) sudah melengkapi semua laporan hari ke-${day}. Terima kasih Ayah/Bunda.`;
     } else {
-      msg += `Berikut daftar ananda yang *belum / tidak ada laporan* hari ini (${notReported.length} siswa):\n`;
-      notReported.forEach((s, i) => {
-        msg += `${i + 1}. ${s.name} (NIS: ${s.nis})\n`;
+      msg += `Berikut daftar ananda yang *belum lengkap* laporan hari ke-${day} (${incomplete.length} siswa):\n`;
+      incomplete.forEach((item, i) => {
+        const missText = item.missing.length === ACTIVITIES.length
+          ? 'Belum ada laporan sama sekali'
+          : `Belum: ${item.missing.map((m) => m.shortLabel).join(', ')}`;
+        msg += `${i + 1}. ${item.student.name} (${item.student.kelas}) — ${missText}\n`;
       });
-      msg += `\nMohon kesediaan Ayah/Bunda untuk segera mengonfirmasi. Terima kasih.\nWassalamu'alaikum Wr. Wb.`;
+      msg += `\nMohon kesediaan Ayah/Bunda untuk mendampingi ananda melengkapi laporan harian. Terima kasih.\nWassalamu'alaikum Wr. Wb.`;
     }
 
     if (navigator.clipboard && navigator.clipboard.writeText) {

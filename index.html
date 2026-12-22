@@ -65,8 +65,8 @@
             </div>
             <div class="hero-chips">
               <span>⏱️ Kunci Jadwal Sholat</span>
-              <span>📸 Foto &lt; 500 KB</span>
-              <span>🏆 Sertifikat Otomatis</span>
+              <span>📸 Foto Tersinkron</span>
+              <span>📊 Laporan Harian Lengkap</span>
             </div>
           </div>
           <div class="hero-clock-box">
@@ -140,7 +140,7 @@
             <button id="btnBackFromGuru" class="btn-back-link" type="button">← Kembali pilih peran</button>
             <div class="card-head">
               <h2>Portal Wali Kelas</h2>
-              <p>Pantau rekap harian 168 siswa, periksa bukti foto, ekspor laporan, dan kelola sertifikat.</p>
+              <p>Pantau rekap harian siswa, detail laporan yang belum diisi, bukti foto, dan ekspor laporan. Admin dapat memantau seluruh kelas.</p>
             </div>
 
             <div class="mini-stats">
@@ -176,7 +176,6 @@
               <strong id="overallPct">0%</strong>
               <span>14 Hari</span>
             </div>
-            <button id="btnGoCert" class="btn btn-cert-sm" type="button">🏆 Sertifikat</button>
           </div>
         </div>
 
@@ -212,14 +211,15 @@
         <div class="activity-grid" id="activityGrid"></div>
       </section>
 
-      <!-- 3. TEACHER DASHBOARD -->
+      <!-- 3. TEACHER & ADMIN DASHBOARD -->
       <section id="viewGuru" class="view hidden">
         <div class="section-heading">
           <div>
-            <h2>Dashboard Wali Kelas</h2>
-            <p>Rekap catatan ibadah liburan siswa — SMP Islam Al Azhar 30 Tasikmalaya</p>
+            <h2 id="teacherDashboardTitle">Dashboard Wali Kelas</h2>
+            <p id="teacherDashboardSubtitle">Rekap catatan ibadah liburan siswa — SMP Islam Al Azhar 30 Tasikmalaya</p>
           </div>
           <div class="head-actions">
+            <button id="btnSyncTeacher" class="btn btn-outline" type="button">🔄 Sinkron Data</button>
             <button id="btnWaReport" class="btn btn-outline" type="button">💬 Laporan Grup WA</button>
             <button id="btnExportCsv" class="btn btn-primary" type="button">⬇️ Ekspor Excel (CSV)</button>
             <button id="btnExportPdf" class="btn btn-accent" type="button">🖨️ Cetak / PDF</button>
@@ -230,7 +230,7 @@
           <div class="kpi-card">
             <span>Total Siswa</span>
             <strong id="kpiTotalSiswa">0</strong>
-            <small>Kelas sementara 7A–9B</small>
+            <small id="kpiTotalSiswaSub">Kelas 7A–9B</small>
           </div>
           <div class="kpi-card">
             <span>Kepatuhan Hari Ini</span>
@@ -240,12 +240,37 @@
           <div class="kpi-card">
             <span>Bukti Foto Masuk</span>
             <strong id="kpiPhotos">0</strong>
-            <small>Terkompres &lt; 500 KB</small>
+            <small>Tersinkron &amp; dapat dilihat</small>
           </div>
           <div class="kpi-card kpi-accent">
-            <span>Layak Sertifikat</span>
-            <strong id="kpiCertReady">0</strong>
-            <small>Kehadiran ≥ 85%</small>
+            <span>Sudah Lapor Hari Ini</span>
+            <strong id="kpiReportedToday">0</strong>
+            <small id="kpiReportedSub">Minimal 1 laporan</small>
+          </div>
+        </div>
+
+        <!-- Admin Ranking Panel (only shown for admin) -->
+        <div id="adminRankingSection" class="admin-ranking-wrap hidden">
+          <div class="card ranking-card">
+            <div class="ranking-head">
+              <div>
+                <h3>🏆 Paling Rajin Keseluruhan (Semua Murid)</h3>
+                <p>Peringkat berdasarkan total laporan harian yang benar-benar masuk dan tersinkron.</p>
+              </div>
+              <span class="status-tag status-done">Top 5 Sekolah</span>
+            </div>
+            <div id="overallTopList" class="overall-top-grid"></div>
+          </div>
+
+          <div class="card ranking-card">
+            <div class="ranking-head">
+              <div>
+                <h3>⭐ Paling Rajin per Kelas</h3>
+                <p>Siswa paling aktif dan konsisten di masing-masing kelas (7-A s.d. 9-B).</p>
+              </div>
+              <span class="status-tag status-open">7 Kelas</span>
+            </div>
+            <div id="classTopList" class="class-top-grid"></div>
           </div>
         </div>
 
@@ -260,6 +285,22 @@
             <option value="9-A">Kelas 9-A (23 siswa)</option>
             <option value="9-B">Kelas 9-B (25 siswa)</option>
           </select>
+          <select id="filterDay" class="input">
+            <option value="1">Hari ke-1</option>
+            <option value="2">Hari ke-2</option>
+            <option value="3">Hari ke-3</option>
+            <option value="4">Hari ke-4</option>
+            <option value="5">Hari ke-5</option>
+            <option value="6">Hari ke-6</option>
+            <option value="7">Hari ke-7</option>
+            <option value="8">Hari ke-8</option>
+            <option value="9">Hari ke-9</option>
+            <option value="10">Hari ke-10</option>
+            <option value="11">Hari ke-11</option>
+            <option value="12">Hari ke-12</option>
+            <option value="13">Hari ke-13</option>
+            <option value="14">Hari ke-14</option>
+          </select>
           <input id="filterSearch" class="input" type="search" placeholder="Cari nama siswa atau NIS..." />
         </div>
 
@@ -272,7 +313,8 @@
                   <th>Kelas</th>
                   <th>Progress 14 Hari</th>
                   <th>Hari Ini</th>
-                  <th>Status Sertifikat</th>
+                  <th>Belum Dilaporkan</th>
+                  <th>Foto</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
@@ -305,9 +347,6 @@
     <nav class="mobile-nav hidden" id="mobileNav">
       <button type="button" class="nav-item active" data-nav="viewSiswa">
         <span>🕌</span><small>Jurnal</small>
-      </button>
-      <button type="button" class="nav-item" data-nav="viewSertifikat">
-        <span>🏆</span><small>Sertifikat</small>
       </button>
       <button type="button" class="nav-item" id="mobileNavLogout">
         <span>🚪</span><small>Keluar</small>
@@ -371,6 +410,51 @@
 
         <button class="btn btn-primary btn-block" type="submit">Simpan Laporan Kegiatan</button>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Student Detail & Photos (for Walas / Admin) -->
+  <div id="modalStudentDetail" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="detailModalTitle">Detail Laporan Siswa</h3>
+          <small id="detailModalSubtitle" style="color:var(--text-muted)"></small>
+        </div>
+        <button class="icon-btn" id="btnCloseDetail" type="button">✕</button>
+      </div>
+
+      <div class="detail-day-bar">
+        <label for="detailDaySelect" class="field-label" style="margin:0;">Lihat Hari:</label>
+        <select id="detailDaySelect" class="input" style="max-width:160px;"></select>
+        <span id="detailDaySummary" class="status-tag status-open">0 / 9</span>
+      </div>
+
+      <div class="detail-section">
+        <h4 class="detail-section-title detail-missing-title">⚠️ Belum Dilaporkan</h4>
+        <div id="detailMissingList" class="missing-pills-wrap"></div>
+      </div>
+
+      <div class="detail-section">
+        <h4 class="detail-section-title detail-done-title">✅ Sudah Dilaporkan &amp; Bukti Foto</h4>
+        <div id="detailDoneList" class="detail-done-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Photo Lightbox (Full preview for Walas / Admin) -->
+  <div id="modalPhotoLightbox" class="modal hidden" role="dialog" aria-modal="true" aria-label="Pratinjau foto laporan">
+    <div class="modal-card lightbox-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="lightboxTitle">Bukti Foto</h3>
+          <small id="lightboxSubtitle" style="color:var(--text-muted)"></small>
+        </div>
+        <button class="icon-btn" id="btnCloseLightbox" type="button">✕</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" alt="Bukti foto ukuran penuh" />
+      </div>
     </div>
   </div>
 

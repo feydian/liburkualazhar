@@ -1101,3 +1101,220 @@ html, body {
   color: #cbd5e1;
   opacity: 0.9;
 }
+
+/* ===== Missing Report Pills & Student Detail Modal ===== */
+.missing-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 240px;
+}
+
+.missing-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .missing-pill {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.modal-card-wide {
+  max-width: 720px;
+  width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.detail-day-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.detail-section {
+  margin-top: 14px;
+}
+
+.detail-section-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.detail-missing-title {
+  color: #dc2626;
+}
+
+[data-theme="dark"] .detail-missing-title {
+  color: #fca5a5;
+}
+
+.detail-done-title {
+  color: #059669;
+}
+
+[data-theme="dark"] .detail-done-title {
+  color: #6ee7b7;
+}
+
+.missing-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.detail-done-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.detail-done-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--surface-alt, var(--bg));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-done-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.detail-done-item-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.detail-photo-thumb {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: zoom-in;
+  border: 1px solid var(--border);
+  transition: transform 0.15s ease;
+}
+
+.detail-photo-thumb:hover {
+  transform: scale(1.02);
+}
+
+.lightbox-card {
+  max-width: 820px;
+  width: 95%;
+}
+
+.lightbox-img-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: 75vh;
+}
+
+.lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* ===== Admin Ranking Panel ===== */
+.admin-ranking-wrap {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.ranking-card {
+  padding: 18px;
+}
+
+.ranking-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ranking-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.ranking-head p {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.overall-top-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.class-top-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.rank-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--surface-alt, var(--bg));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rank-item.rank-1 {
+  border-color: rgba(5, 150, 105, 0.5);
+  background: rgba(5, 150, 105, 0.08);
+}
+
+.rank-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rank-item-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rank-item-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
