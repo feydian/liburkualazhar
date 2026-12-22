@@ -84,14 +84,14 @@
 
             <form id="formLoginSiswa" class="form-stack">
               <label for="inputNis" class="sr-only">Nomor Induk Siswa (NIS)</label>
-              <input id="inputNis" class="input" type="text" inputmode="numeric" placeholder="Contoh: 2026001" required />
+              <input id="inputNis" class="input" type="text" placeholder="Contoh: 4033-2627001" required />
               <button class="btn btn-outline btn-block" type="submit">Masuk dengan NIS</button>
             </form>
 
             <div class="demo-row">
               <span>Coba cepat:</span>
-              <button type="button" class="chip-btn" data-demo-nis="2026001">Aisyah (7A)</button>
-              <button type="button" class="chip-btn" data-demo-nis="2026002">Rafi (8A)</button>
+              <button type="button" class="chip-btn" data-demo-nis="4033-2627001">Abhirama (7-A)</button>
+              <button type="button" class="chip-btn" data-demo-nis="4330-2526079">Tiara (8-A)</button>
             </div>
           </div>
 
@@ -103,15 +103,15 @@
             </div>
 
             <div class="mini-stats">
-              <div><strong>170+</strong><span>Siswa</span></div>
-              <div><strong>6</strong><span>Kelas (Sementara)</span></div>
+              <div><strong>168</strong><span>Siswa</span></div>
+              <div><strong>7</strong><span>Kelas</span></div>
               <div><strong>14</strong><span>Hari</span></div>
             </div>
 
             <button id="btnLoginGuru" class="btn btn-accent btn-block" type="button">
               Masuk Dashboard Wali Kelas
             </button>
-            <p class="helper-text">* Daftar kelas sementara: 7A, 7B, 8A, 8B, 9A, 9B (mudah diubah nanti).</p>
+            <p class="helper-text">* Kelas terdaftar: 7-A, 7-B, 8-A, 8-B, 8-C, 9-A, 9-B.</p>
           </div>
         </div>
       </section>
@@ -202,13 +202,14 @@
 
         <div class="card filter-bar">
           <select id="filterKelas" class="input">
-            <option value="ALL">Semua Kelas (Sementara)</option>
-            <option value="7A">Kelas 7A</option>
-            <option value="7B">Kelas 7B</option>
-            <option value="8A">Kelas 8A</option>
-            <option value="8B">Kelas 8B</option>
-            <option value="9A">Kelas 9A</option>
-            <option value="9B">Kelas 9B</option>
+            <option value="ALL">Semua Kelas (168 Siswa)</option>
+            <option value="7-A">Kelas 7-A (20 siswa)</option>
+            <option value="7-B">Kelas 7-B (22 siswa)</option>
+            <option value="8-A">Kelas 8-A (26 siswa)</option>
+            <option value="8-B">Kelas 8-B (26 siswa)</option>
+            <option value="8-C">Kelas 8-C (26 siswa)</option>
+            <option value="9-A">Kelas 9-A (23 siswa)</option>
+            <option value="9-B">Kelas 9-B (25 siswa)</option>
           </select>
           <input id="filterSearch" class="input" type="search" placeholder="Cari nama siswa atau NIS..." />
         </div>
@@ -283,7 +284,7 @@
         <p class="helper-text" id="qrStatus">Arahkan kamera HP ke QR Code NIS siswa.</p>
       </div>
       <div class="modal-foot">
-        <button id="btnSimScan" class="btn btn-outline btn-block" type="button">Simulasi Scan (2026001)</button>
+        <button id="btnSimScan" class="btn btn-outline btn-block" type="button">Simulasi Scan (4033-2627001)</button>
       </div>
     </div>
   </div>
@@ -327,6 +328,7 @@
   <div id="toast" class="toast hidden" role="status"></div>
 
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+  <script src="students.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

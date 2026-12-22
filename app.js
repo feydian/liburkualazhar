@@ -18,17 +18,7 @@ const ACTIVITIES = [
   { id: 'tahfiz',   name: 'Tahfiz Al-Qur’an', type: 'Harian', icon: '📖', start: '00:00', end: '23:59', windowText: 'Fleksibel sepanjang hari (00:00 – 23:59 WIB)' },
 ];
 
-// Data siswa contoh (kelas sementara: 7A, 7B, 8A, 8B, 9A, 9B)
-const STUDENTS = [
-  { nis: '2026001', name: 'Aisyah Putri Rahma',   kelas: '7A', basePct: 92 },
-  { nis: '2026002', name: 'Rafi Ahmad Fauzan',    kelas: '8A', basePct: 86 },
-  { nis: '2026003', name: 'Naila Zahra Azzahra',  kelas: '7B', basePct: 96 },
-  { nis: '2026004', name: 'Fathan Malik Ibrahim', kelas: '8B', basePct: 74 },
-  { nis: '2026005', name: 'Salma Khairunnisa',    kelas: '9A', basePct: 89 },
-  { nis: '2026006', name: 'Zaki Pratama Putra',   kelas: '9B', basePct: 68 },
-  { nis: '2026007', name: 'Hana Maulida',         kelas: '7A', basePct: 91 },
-  { nis: '2026008', name: 'Arkan Rizky Hidayat',  kelas: '8A', basePct: 82 },
-];
+// Data 168 siswa SMP Islam Al Azhar 30 Tasikmalaya dimuat dari students.js
 
 const STORAGE_KEY = 'liburku_alazhar_logs_v1';
 const THEME_KEY = 'liburku_alazhar_theme';
@@ -180,9 +170,11 @@ function updateClock() {
 
 // ===== Student Views =====
 function loginAsStudent(nis) {
-  const found = STUDENTS.find((s) => s.nis === nis.trim());
+  const norm = (v) => String(v || '').replace(/[\s-]/g, '').toLowerCase();
+  const target = norm(nis);
+  const found = STUDENTS.find((s) => norm(s.nis) === target);
   if (!found) {
-    showToast('NIS tidak ditemukan. Coba 2026001 atau 2026002.');
+    showToast('NIS tidak ditemukan. Periksa kembali QR / NIS Anda.');
     return;
   }
   state.role = 'siswa';
@@ -198,7 +190,7 @@ function loginAsStudent(nis) {
 function renderStudentHeader() {
   const s = state.student;
   const prog = computeStudentProgress(s);
-  document.getElementById('studentClassBadge').textContent = `Kelas ${s.kelas} (Sementara)`;
+  document.getElementById('studentClassBadge').textContent = `Kelas ${s.kelas}`;
   document.getElementById('studentName').textContent = s.name;
   document.getElementById('studentMeta').textContent = `NIS: ${s.nis} • ${SCHOOL_NAME}`;
   document.getElementById('overallPct').textContent = `${prog.displayPct}%`;
@@ -610,7 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnCloseScanner').addEventListener('click', closeScanner);
   document.getElementById('btnSimScan').addEventListener('click', () => {
     closeScanner();
-    loginAsStudent('2026001');
+    loginAsStudent('4033-2627001');
   });
 
   document.getElementById('toggleDemoUnlock').addEventListener('change', (e) => {
