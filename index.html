@@ -18,6 +18,14 @@
       <div class="splash-title">Liburku Al Azhar</div>
     </div>
   </div>
+  <script>
+    (function () {
+      var s = document.getElementById('splashOverlay');
+      if (!s) return;
+      setTimeout(function () { s.classList.add('is-flying'); }, 1800);
+      setTimeout(function () { s.classList.add('is-hidden'); }, 2500);
+    })();
+  </script>
 
   <div class="app-shell">
     <!-- Top Header -->
