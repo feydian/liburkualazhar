@@ -21,10 +21,12 @@ const ACTIVITIES = [
 
 const CLASSES = ['7-A', '7-B', '8-A', '8-B', '8-C', '9-A', '9-B'];
 
-// Akun Wali Kelas & Admin (sesuai nama walas masing-masing)
+// Akun Wali Kelas, Pimpinan Sekolah & Admin (sesuai peran masing-masing)
 const WALAS_ACCOUNTS = [
-  { username: 'Admin',    password: 'smpia@30', name: 'Admin Sekolah (Semua Kelas)', kelas: 'ALL', role: 'admin' },
-  { username: 'Anisa',    password: 'smpia@30', name: 'Wali Kelas 7-A (Anisa)',      kelas: '7-A', role: 'walas' },
+  { username: 'Admin',    password: 'smpia@30', name: 'Admin Sekolah (Semua Kelas)',        kelas: 'ALL', role: 'admin' },
+  { username: 'Kepsek',   password: 'smpia@30', name: 'Kepala Sekolah (Semua Kelas)',       kelas: 'ALL', role: 'admin' },
+  { username: 'Wakasek',  password: 'smpia@30', name: 'Wakil Kepala Sekolah (Semua Kelas)', kelas: 'ALL', role: 'admin' },
+  { username: 'Anisa',    password: 'smpia@30', name: 'Wali Kelas 7-A (Anisa)',             kelas: '7-A', role: 'walas' },
   { username: 'Irma',     password: 'smpia@30', name: 'Wali Kelas 7-B (Irma)',       kelas: '7-B', role: 'walas' },
   { username: 'Sylvia',   password: 'smpia@30', name: 'Wali Kelas 8-A (Sylvia)',     kelas: '8-A', role: 'walas' },
   { username: 'Farha',    password: 'smpia@30', name: 'Wali Kelas 8-B (Farha)',      kelas: '8-B', role: 'walas' },
