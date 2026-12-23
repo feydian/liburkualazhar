@@ -430,10 +430,21 @@ async function openScanner() {
     return;
   }
   try {
-    state.qrInstance = new Html5Qrcode('qrReader');
+    state.qrInstance = new Html5Qrcode('qrReader', {
+      experimentalFeatures: { useBarCodeDetectorIfSupported: true },
+      verbose: false,
+    });
     await state.qrInstance.start(
       { facingMode: 'environment' },
-      { fps: 10, qrbox: { width: 220, height: 220 } },
+      {
+        fps: 15,
+        videoConstraints: {
+          facingMode: 'environment',
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          focusMode: 'continuous',
+        },
+      },
       (decodedText) => {
         closeScanner();
         loginAsStudent(decodedText);
@@ -1030,11 +1041,13 @@ document.addEventListener('DOMContentLoaded', () => {
       msg += `Alhamdulillah, seluruh ananda (${list.length} siswa) sudah melengkapi semua laporan hari ke-${day}. Terima kasih Ayah/Bunda.`;
     } else {
       msg += `Berikut daftar ananda yang *belum lengkap* laporan hari ke-${day} (${incomplete.length} siswa):\n`;
+      const isAdmin = state.walas?.role === 'admin';
       incomplete.forEach((item, i) => {
         const missText = item.missing.length === ACTIVITIES.length
           ? 'Belum ada laporan sama sekali'
           : `Belum: ${item.missing.map((m) => m.shortLabel).join(', ')}`;
-        msg += `${i + 1}. ${item.student.name} (${item.student.kelas}) — ${missText}\n`;
+        const nisPart = isAdmin ? ` — NIS: ${item.student.nis}` : '';
+        msg += `${i + 1}. ${item.student.name} (${item.student.kelas})${nisPart} — ${missText}\n`;
       });
       msg += `\nMohon kesediaan Ayah/Bunda untuk mendampingi ananda melengkapi laporan harian. Terima kasih.\nWassalamu'alaikum Wr. Wb.`;
     }
