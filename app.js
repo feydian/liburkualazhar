@@ -426,7 +426,7 @@ async function openScanner() {
   document.getElementById('modalScanner').classList.remove('hidden');
   const statusEl = document.getElementById('qrStatus');
   if (typeof Html5Qrcode === 'undefined') {
-    statusEl.textContent = 'Library kamera belum siap. Gunakan tombol simulasi atau input NIS manual.';
+    statusEl.textContent = 'Library kamera belum siap. Gunakan input NIS manual.';
     return;
   }
   try {
@@ -442,7 +442,7 @@ async function openScanner() {
     );
     statusEl.textContent = 'Kamera aktif — arahkan ke QR NIS siswa.';
   } catch {
-    statusEl.textContent = 'Izin kamera tidak tersedia. Gunakan input NIS manual atau tombol simulasi.';
+    statusEl.textContent = 'Izin kamera tidak tersedia. Gunakan input NIS manual.';
   }
 }
 
@@ -909,10 +909,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btnOpenScanner').addEventListener('click', openScanner);
   document.getElementById('btnCloseScanner').addEventListener('click', closeScanner);
-  document.getElementById('btnSimScan').addEventListener('click', () => {
-    closeScanner();
-    loginAsStudent('4033-2627001');
-  });
 
   const toggleDemoUnlock = document.getElementById('toggleDemoUnlock');
   if (toggleDemoUnlock) {
