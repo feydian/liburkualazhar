@@ -169,6 +169,55 @@ function getMissingActivities(nis, day) {
   return ACTIVITIES.filter((act) => !dayLogs[act.id]);
 }
 
+const SHOLAT_IDS = ['tahajjud', 'subuh', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
+const UDZUR_NOTE = 'Berhalangan / Haid';
+
+function isUdzurEntry(entry) {
+  return Boolean(entry && (entry.udzur || entry.note === UDZUR_NOTE));
+}
+
+function isDayUdzur(nis, day) {
+  const dayLogs = getDayLogs(nis, day);
+  return SHOLAT_IDS.every((id) => isUdzurEntry(dayLogs[id]));
+}
+
+function toggleDayUdzur() {
+  if (!state.student) return;
+  const nis = state.student.nis;
+  const day = state.selectedDay;
+  const key = getStudentLogKey(nis, day);
+  if (!state.logs[key]) state.logs[key] = {};
+
+  if (isDayUdzur(nis, day)) {
+    SHOLAT_IDS.forEach((id) => {
+      if (isUdzurEntry(state.logs[key][id])) delete state.logs[key][id];
+    });
+    saveLogs();
+    renderStudentHeader();
+    renderDayStrip();
+    renderActivities();
+    showToast(`Mode Berhalangan (Udzur) dinonaktifkan untuk Hari ke-${day}.`);
+  } else {
+    const nowIso = new Date().toISOString();
+    SHOLAT_IDS.forEach((id) => {
+      if (!state.logs[key][id] || isUdzurEntry(state.logs[key][id])) {
+        state.logs[key][id] = {
+          udzur: true,
+          note: UDZUR_NOTE,
+          photo: null,
+          sizeKB: 0,
+          timestamp: nowIso,
+        };
+      }
+    });
+    saveLogs();
+    renderStudentHeader();
+    renderDayStrip();
+    renderActivities();
+    showToast(`Mode Berhalangan (Udzur) diaktifkan untuk Hari ke-${day}. 7 sholat ditandai Udzur.`);
+  }
+}
+
 function computeStudentProgress(student, day = state.selectedDay) {
   let filled = 0;
   let photos = 0;
@@ -306,23 +355,47 @@ function renderActivities() {
   const grid = document.getElementById('activityGrid');
   const dayLogs = getDayLogs(state.student.nis, state.selectedDay);
   const doneCount = Object.keys(dayLogs).length;
+  const dayUdzur = isDayUdzur(state.student.nis, state.selectedDay);
 
   document.getElementById('selectedDayTitle').textContent = `Hari ke-${state.selectedDay}`;
   document.getElementById('dayScoreBadge').textContent = `${doneCount} / ${ACTIVITIES.length} Selesai`;
 
+  const btnUdzur = document.getElementById('btnToggleUdzur');
+  const udzurTitle = document.getElementById('udzurBarTitle');
+  const udzurDesc = document.getElementById('udzurBarDesc');
+  if (btnUdzur) {
+    btnUdzur.textContent = dayUdzur ? '✓ Mode Udzur Aktif (Batalkan)' : 'Aktifkan Mode Udzur';
+    btnUdzur.className = `btn ${dayUdzur ? 'btn-accent' : 'btn-outline'}`;
+  }
+  if (udzurTitle) {
+    udzurTitle.textContent = dayUdzur
+      ? `Hari ke-${state.selectedDay}: Sedang Berhalangan (Udzur / Haid)`
+      : 'Sedang Berhalangan / Haid?';
+  }
+  if (udzurDesc) {
+    udzurDesc.innerHTML = dayUdzur
+      ? '7 kegiatan sholat hari ini ditandai <strong>Udzur</strong> (tidak perlu foto). Tahfiz &amp; Membantu Orang Tua tetap bisa diisi.'
+      : 'Aktifkan untuk menandai 7 kegiatan sholat hari ini sebagai <em>Udzur</em> (tanpa perlu unggah foto).';
+  }
+
   grid.innerHTML = '';
   ACTIVITIES.forEach((act) => {
     const entry = dayLogs[act.id];
-    const status = getActivityStatus(act, Boolean(entry));
+    const udzur = isUdzurEntry(entry);
+    const status = udzur
+      ? { key: 'udzur', label: 'Udzur / Haid', cls: 'status-open', canSubmit: false }
+      : getActivityStatus(act, Boolean(entry));
     const card = document.createElement('article');
     card.className = `act-card ${entry ? 'is-done' : status.canSubmit ? 'is-open' : 'is-locked'}`;
 
-    const thumbHtml = entry?.photo
+    const thumbHtml = !udzur && entry?.photo
       ? `<img class="act-thumb" src="${entry.photo}" alt="Bukti ${act.name}" />`
       : '';
-    const extraHtml = entry?.surah
-      ? `<div class="act-window"><strong>Surah:</strong> ${entry.surah}</div>`
-      : '';
+    const extraHtml = udzur
+      ? `<div class="act-window"><strong>Status:</strong> Dikecualikan (Sedang Berhalangan / Haid)</div>`
+      : entry?.surah
+        ? `<div class="act-window"><strong>Surah:</strong> ${entry.surah}</div>`
+        : '';
 
     card.innerHTML = `
       <div class="act-top">
@@ -336,13 +409,13 @@ function renderActivities() {
         ${extraHtml}
       </div>
       ${thumbHtml}
-      <button type="button" class="btn ${entry ? 'btn-accent' : status.canSubmit ? 'btn-primary' : 'btn-outline'} btn-block" ${!status.canSubmit ? 'disabled' : ''}>
-        ${entry ? '✓ Sudah Diisi (Lihat / Ubah)' : status.canSubmit ? 'Isi & Unggah Foto' : 'Terkunci'}
+      <button type="button" class="btn ${udzur ? 'btn-outline' : entry ? 'btn-accent' : status.canSubmit ? 'btn-primary' : 'btn-outline'} btn-block" ${!status.canSubmit || udzur ? 'disabled' : ''}>
+        ${udzur ? 'Dikecualikan (Udzur / Haid)' : entry ? '✓ Sudah Diisi (Lihat / Ubah)' : status.canSubmit ? 'Isi & Unggah Foto' : 'Terkunci'}
       </button>
     `;
 
     card.querySelector('button').addEventListener('click', () => {
-      if (status.canSubmit) openActivityModal(act, entry);
+      if (!udzur && status.canSubmit) openActivityModal(act, entry);
     });
     grid.appendChild(card);
   });
@@ -920,6 +993,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btnOpenScanner').addEventListener('click', openScanner);
   document.getElementById('btnCloseScanner').addEventListener('click', closeScanner);
+
+  const btnToggleUdzur = document.getElementById('btnToggleUdzur');
+  if (btnToggleUdzur) {
+    btnToggleUdzur.addEventListener('click', toggleDayUdzur);
+  }
 
   const toggleDemoUnlock = document.getElementById('toggleDemoUnlock');
   if (toggleDemoUnlock) {
