@@ -844,5 +844,15 @@ const STUDENTS = [
     "nis": "4033-262747",
     "name": "Almaira Azkana Qatrunnada Addinsry",
     "kelas": "7-B"
+  },
+  {
+    "nis": "4330-2627045",
+    "name": "Muhammad Maula",
+    "kelas": "7-A"
+  },
+  {
+    "nis": "4330-2627046",
+    "name": "Fadlan Maulana Syaban",
+    "kelas": "7-A"
   }
 ];

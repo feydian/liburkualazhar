@@ -604,7 +604,7 @@ function renderTeacherDashboard() {
     ? 'Dashboard Admin Sekolah'
     : `Dashboard ${state.walas?.name || 'Wali Kelas'}`;
   document.getElementById('teacherDashboardSubtitle').textContent = isAdmin
-    ? `Pantau seluruh kelas (168 siswa), peringkat paling rajin, dan cek bukti foto — Hari ke-${day}`
+    ? `Pantau seluruh kelas (171 siswa), peringkat paling rajin, dan cek bukti foto — Hari ke-${day}`
     : `Rekap catatan ibadah & detail laporan belum masuk — Hari ke-${day}`;
 
   renderAdminRankings();
